@@ -24,9 +24,8 @@ public class RequestIDFilter implements Filter {
     
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain next) throws IOException, ServletException {
-        if (req instanceof HttpServletRequest && res instanceof HttpServletResponse) {
+        if (req instanceof HttpServletRequest hreq && res instanceof HttpServletResponse) {
             MDC.put("request", UUID.randomUUID().toString());
-            HttpServletRequest hreq = (HttpServletRequest) req;
             LOG.info("Added request ID to {} {}", hreq.getMethod(), hreq.getRequestURI());
         }
         next.doFilter(req, res);
