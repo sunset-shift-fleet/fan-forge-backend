@@ -56,7 +56,9 @@
     </dependencies>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
+        <mockito.version>3.12.4</mockito.version>
+        <byte-buddy.version>1.11.13</byte-buddy.version>
     </properties>
 
     <build>
@@ -73,8 +75,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>8</source>
-                    <target>8</target>
+                    <release>${java.version}</release>
                 </configuration>
             </plugin>
         </plugins>
